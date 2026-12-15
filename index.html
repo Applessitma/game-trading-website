@@ -1,1 +1,134 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeHub | Game Trading</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d14;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202332}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+button{background:#8056e8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:45px 20px}
+.hero{text-align:center;padding:65px 10px}
+.hero h1{font-size:46px;margin:0 0 15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#999}
+.section{margin-top:45px}
+.section h2{font-size:23px}
+.search{width:100%;padding:15px;background:#151824;border:1px solid #292e40;border-radius:9px;color:white;margin:15px 0}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:#151824;border:1px solid #272c3d;border-radius:12px;padding:20px}
+.item-icon{height:75px;background:#222039;border-radius:9px;display:grid;place-items:center;font-size:36px;margin-bottom:15px}
+.muted{color:#9298aa;font-size:13px}
+.value{color:#a78bfa;font-weight:bold;font-size:19px;margin-top:12px}
+.calc{background:#151824;border:1px solid #292e40;padding:22px;border-radius:12px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+select{width:100%;padding:12px;margin:7px 0;background:#222638;color:white;border:1px solid #343a50;border-radius:7px}
+.result{margin-top:20px;padding:18px;background:#222039;border-radius:9px;text-align:center}
+.giveaway{background:linear-gradient(120deg,#30205a,#171a2b);padding:30px;border-radius:14px;border:1px solid #514080}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #202332;margin-top:60px}
+@media(max-width:600px){nav{gap:10px}nav a{font-size:12px}.hero h1{font-size:34px}.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">TRADEHUB</div>
+<nav>
+<a href="#values">Values</a>
+<a href="#calculator">Calculator</a>
+<a href="#giveaways">Giveaways</a>
+</nav>
+<button onclick="alert('Discord login coming soon!')">Login with Discord</button>
+</header>
+
+<main>
+<section class="hero">
+<h1>Trade smarter. <span>Trade better.</span></h1>
+<p>Your destination for item values, trading and community giveaways.</p>
+</section>
+
+<section class="section" id="values">
+<h2>Item Value Database</h2>
+<p class="muted">Browse the latest game item values.</p>
+<input class="search" id="search" placeholder="Search for an item..." oninput="renderItems()">
+<div class="items" id="items"></div>
+</section>
+
+<section class="section" id="calculator">
+<h2>Trade Calculator</h2>
+<p class="muted">Compare two offers and calculate the value difference.</p>
+<div class="calc">
+<div class="calc-grid">
+<div>
+<h3>Your offer</h3>
+<select id="mine" onchange="calculate()"></select>
+</div>
+<div>
+<h3>Their offer</h3>
+<select id="theirs" onchange="calculate()"></select>
+</div>
+</div>
+<div class="result" id="result">Select items to calculate a trade.</div>
+</div>
+</section>
+
+<section class="section" id="giveaways">
+<div class="giveaway">
+<h2>Community Giveaways</h2>
+<p>Participate in exclusive community giveaways and win amazing prizes.</p>
+<button onclick="alert('Giveaway entries will be available after Discord integration.')">View Giveaways</button>
+</div>
+</section>
+</main>
+
+<footer>
+TRADEHUB © 2026 · Community Trading Platform
+</footer>
+
+<script>
+const data=[
+{name:"Crimson",rarity:"Divine",demand:"High",value:150000000,icon:"🔴"},
+{name:"Divino",rarity:"Secret",demand:"Medium",value:120000000,icon:"💎"},
+{name:"Scythe",rarity:"Mythic",demand:"High",value:80000000,icon:"⚔️"},
+{name:"Phantom",rarity:"Legendary",demand:"Low",value:45000000,icon:"👻"}
+];
+
+function format(n){return n.toLocaleString("en-US")}
+function renderItems(){
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("items").innerHTML=data.filter(x=>x.name.toLowerCase().includes(q)).map(x=>`
+<div class="card">
+<div class="item-icon">${x.icon}</div>
+<strong>${x.name}</strong>
+<p class="muted">${x.rarity} · ${x.demand} demand</p>
+<div class="value">${format(x.value)}</div>
+<p class="muted">Last updated: Demo data</p>
+</div>`).join("");
+}
+function setup(){
+["mine","theirs"].forEach(id=>{
+document.getElementById(id).innerHTML=data.map((x,i)=>`<option value="${i}">${x.name} — ${format(x.value)}</option>`).join("");
+});
+calculate();
+}
+function calculate(){
+const a=data[document.getElementById("mine").value];
+const b=data[document.getElementById("theirs").value];
+const diff=a.value-b.value;
+const percent=Math.abs(diff)/b.value*100;
+document.getElementById("result").innerHTML=`
+<h2>${diff>0?"Your offer is higher":diff<0?"Their offer is higher":"Equal trade"}</h2>
+<p>Difference: ${format(Math.abs(diff))}</p>
+<p>${percent.toFixed(1)}% difference</p>`;
+}
+renderItems();
+setup();
+</script>
+</body>
+</html>
