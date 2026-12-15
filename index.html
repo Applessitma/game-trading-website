@@ -1,134 +1,220 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeHub | Game Trading</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>TradeHub — Game Trading</title>
 <style>
+:root{
+  --bg:#0b0d12;--panel:#11141c;--panel2:#171b25;--line:#252b38;
+  --text:#f4f5f8;--muted:#9299aa;--accent:#9b7cff;--accent2:#7656df;
+  --green:#51d6a0;--red:#ff7777;--yellow:#f2c879;--radius:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0d14;color:#fff;font-family:Arial,sans-serif}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202332}
-.logo{font-size:23px;font-weight:bold;color:#a78bfa}
-nav{display:flex;gap:25px}
-nav a{color:#aaa;text-decoration:none;font-size:14px}
-button{background:#8056e8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-main{max-width:1100px;margin:auto;padding:45px 20px}
-.hero{text-align:center;padding:65px 10px}
-.hero h1{font-size:46px;margin:0 0 15px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#999}
-.section{margin-top:45px}
-.section h2{font-size:23px}
-.search{width:100%;padding:15px;background:#151824;border:1px solid #292e40;border-radius:9px;color:white;margin:15px 0}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:#151824;border:1px solid #272c3d;border-radius:12px;padding:20px}
-.item-icon{height:75px;background:#222039;border-radius:9px;display:grid;place-items:center;font-size:36px;margin-bottom:15px}
-.muted{color:#9298aa;font-size:13px}
-.value{color:#a78bfa;font-weight:bold;font-size:19px;margin-top:12px}
-.calc{background:#151824;border:1px solid #292e40;padding:22px;border-radius:12px}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-select{width:100%;padding:12px;margin:7px 0;background:#222638;color:white;border:1px solid #343a50;border-radius:7px}
-.result{margin-top:20px;padding:18px;background:#222039;border-radius:9px;text-align:center}
-.giveaway{background:linear-gradient(120deg,#30205a,#171a2b);padding:30px;border-radius:14px;border:1px solid #514080}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #202332;margin-top:60px}
-@media(max-width:600px){nav{gap:10px}nav a{font-size:12px}.hero h1{font-size:34px}.calc-grid{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{min-height:100vh;display:grid;grid-template-columns:236px 1fr}
+.sidebar{position:sticky;top:0;height:100vh;padding:25px 16px;background:#0e1017;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 30px;font-size:19px;font-weight:800;letter-spacing:.5px}
+.brand-mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(145deg,#b49aff,#7352db);display:grid;place-items:center;color:#fff;font-weight:900}
+.nav-label{padding:0 11px;margin:14px 0 8px;color:#687083;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#a6adbd;font-size:13px;font-weight:600}
+.nav a:hover,.nav a.active{background:#1b1c2b;color:#fff}
+.nav a.active{box-shadow:inset 2px 0 var(--accent)}
+.nav-icon{width:18px;text-align:center;color:#a78bfa}
+.sidebar-bottom{margin-top:auto;padding:14px 11px;color:#737b8d;font-size:11px}
+.main{min-width:0}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(11,13,18,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb b{color:#fff}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status{font-size:11px;color:var(--green);background:#10251f;border:1px solid #1d483b;padding:6px 10px;border-radius:30px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700}
+.btn:hover{border-color:#6551a5}
+.btn-primary{background:linear-gradient(135deg,#9c7cff,#7353dc);border:0}
+.content{max-width:1320px;margin:0 auto;padding:34px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding:27px 28px;margin-bottom:25px;border:1px solid #302b47;border-radius:20px;background:radial-gradient(ellipse at 80% 10%,rgba(139,104,255,.19),transparent 42%),linear-gradient(120deg,#171522,#11141c 70%)}
+.eyebrow{color:#b5a1ff;font-size:10px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.3px;line-height:1.12;margin:10px 0}
+.hero p{margin:0;color:var(--muted);max-width:560px;font-size:13px}
+.hero-badge{flex-shrink:0;border:1px solid #46376d;background:#211a36;color:#c7b8ff;padding:10px 13px;border-radius:11px;font-size:11px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.stat{padding:17px 19px}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.5px}.stat-note{font-size:10px;color:#777f90;margin-top:2px}
+.section{margin:30px 0 38px;scroll-margin-top:90px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:15px}
+.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.search-wrap{display:flex;gap:10px;margin-bottom:13px}
+.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:#fff;padding:12px 14px;outline:none}
+.search:focus,input:focus,select:focus{border-color:#8065d9}
+.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:#c9cddd;padding:0 12px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;color:#777f91;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;padding:13px 16px;border-bottom:1px solid var(--line)}
+td{padding:13px 16px;border-bottom:1px solid #202531;font-size:12px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#171b25}
+.item-name{display:flex;align-items:center;gap:11px;font-weight:700}
+.item-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#252039;font-size:17px}
+.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#202532;color:#c5cada;font-size:10px;font-weight:700}
+.tag.purple{background:#2b2146;color:#c8b8ff}.tag.green{background:#142c25;color:#7ce0b8}.tag.yellow{background:#30291c;color:#f2d08b}
+.value{font-weight:800;color:#c4b3ff;font-variant-numeric:tabular-nums}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc-side{padding:17px}
+.calc-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-weight:800;font-size:13px}
+.calc-title span{color:var(--muted);font-size:10px;font-weight:500}
+.item-picker{display:grid;gap:8px;max-height:260px;overflow:auto}
+.pick{display:flex;align-items:center;gap:10px;padding:9px;background:#171b25;border:1px solid #262c39;border-radius:9px;font-size:11px}
+.pick input{accent-color:var(--accent)}
+.pick-name{flex:1;font-weight:700}
+.pick-value{color:#c4b3ff;font-weight:700}
+.calc-total{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.calc-total b{font-size:16px;color:#fff}
+.result{margin-top:14px;padding:17px;border-radius:12px;background:#171b25;border:1px solid var(--line);text-align:center}
+.result strong{display:block;font-size:17px;margin-bottom:3px}.result p{margin:0;color:var(--muted);font-size:11px}
+.giveaway-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.give-card{padding:20px;position:relative;overflow:hidden}
+.give-card.featured{background:radial-gradient(ellipse at 90% 0,rgba(143,107,255,.2),transparent 45%),var(--panel)}
+.give-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prize-icon{width:42px;height:42px;border-radius:12px;background:#2a2142;display:grid;place-items:center;font-size:20px}
+.give-card h3{margin:0 0 5px;font-size:15px}.give-card p{margin:0;color:var(--muted);font-size:11px}
+.give-meta{display:flex;gap:18px;margin:17px 0;color:#aab1c0;font-size:10px}
+.give-card .btn{width:100%}
+.note{font-size:10px;color:#778092;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:23px 34px;color:#697184;font-size:10px;display:flex;justify-content:space-between}
+.mobile-brand{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-brand{display:block;font-weight:800;color:#b49aff}.topbar{padding:0 18px}.content{padding:20px}.hero{padding:22px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:19px}}
+@media(max-width:580px){.hero{display:block}.hero-badge{display:inline-block;margin-top:17px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.calc-grid,.giveaway-grid{grid-template-columns:1fr}.topbar{height:62px}.status{display:none}.content{padding:15px}.section-head{align-items:flex-start;flex-direction:column}.search-wrap{flex-direction:column}.filter{height:42px}footer{padding:20px;gap:8px;flex-direction:column}}
 </style>
 </head>
 <body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div> TRADEHUB</div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav">
+      <a class="active" href="#home"><span class="nav-icon">⌂</span> Overview</a>
+      <a href="#values"><span class="nav-icon">◈</span> Item values</a>
+      <a href="#calculator"><span class="nav-icon">⇄</span> Trade calculator</a>
+      <a href="#giveaways"><span class="nav-icon">✧</span> Giveaways</a>
+    </nav>
+    <div class="nav-label">COMMUNITY</div>
+    <nav class="nav">
+      <a href="#account"><span class="nav-icon">◎</span> My account</a>
+    </nav>
+    <div class="sidebar-bottom">Independent community value tracker<br>Values may change over time.</div>
+  </aside>
 
-<header>
-<div class="logo">TRADEHUB</div>
-<nav>
-<a href="#values">Values</a>
-<a href="#calculator">Calculator</a>
-<a href="#giveaways">Giveaways</a>
-</nav>
-<button onclick="alert('Discord login coming soon!')">Login with Discord</button>
-</header>
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb"><span class="mobile-brand">TRADEHUB</span><span class="desktop-crumb">Workspace / </span><b>Overview</b></div>
+      <div class="top-actions"><span class="status">● SYSTEM ONLINE</span><button class="btn btn-primary" id="discordBtn">Login with Discord</button></div>
+    </header>
 
-<main>
-<section class="hero">
-<h1>Trade smarter. <span>Trade better.</span></h1>
-<p>Your destination for item values, trading and community giveaways.</p>
-</section>
+    <main class="content" id="home">
+      <section class="hero">
+        <div><div class="eyebrow">THE COMMUNITY TRADING HUB</div><h1>Know your values.<br><span style="color:#b49aff">Make better trades.</span></h1><p>Look up item values, compare trade offers and keep up with community giveaways — all in one place.</p></div>
+        <div class="hero-badge">✦ COMMUNITY VALUE TRACKER</div>
+      </section>
 
-<section class="section" id="values">
-<h2>Item Value Database</h2>
-<p class="muted">Browse the latest game item values.</p>
-<input class="search" id="search" placeholder="Search for an item..." oninput="renderItems()">
-<div class="items" id="items"></div>
-</section>
+      <section class="stats">
+        <div class="stat"><div class="stat-label">ITEMS TRACKED</div><div class="stat-value" id="itemCount">—</div><div class="stat-note">In the value database</div></div>
+        <div class="stat"><div class="stat-label">ACTIVE GIVEAWAYS</div><div class="stat-value" id="giveCount">—</div><div class="stat-note">Open community events</div></div>
+        <div class="stat"><div class="stat-label">VALUE UPDATES</div><div class="stat-value">COMMUNITY</div><div class="stat-note">Values are maintained by admins</div></div>
+      </section>
 
-<section class="section" id="calculator">
-<h2>Trade Calculator</h2>
-<p class="muted">Compare two offers and calculate the value difference.</p>
-<div class="calc">
-<div class="calc-grid">
-<div>
-<h3>Your offer</h3>
-<select id="mine" onchange="calculate()"></select>
+      <section class="section" id="values">
+        <div class="section-head"><div><h2>Item value database</h2><p>Search items and compare their current community values.</p></div><span class="tag purple">LIVE DATABASE UI</span></div>
+        <div class="search-wrap"><input class="search" id="itemSearch" placeholder="⌕  Search by item name..." autocomplete="off"><select class="filter" id="rarityFilter"><option value="">All rarities</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Rarity</th><th>Demand</th><th>Value</th><th>Updated</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+        <div class="note">Demo entries are placeholders. Replace them with your game's real items before launch.</div>
+      </section>
+
+      <section class="section" id="calculator">
+        <div class="section-head"><div><h2>Trade calculator</h2><p>Select multiple items on each side to compare total values.</p></div><span class="tag green">MULTI-ITEM</span></div>
+        <div class="calc-grid">
+          <div class="panel calc-side"><div class="calc-title">YOUR OFFER <span id="yourCount">0 selected</span></div><div class="item-picker" id="yourPicker"></div><div class="calc-total">Your total <b id="yourTotal">0</b></div></div>
+          <div class="panel calc-side"><div class="calc-title">THEIR OFFER <span id="theirCount">0 selected</span></div><div class="item-picker" id="theirPicker"></div><div class="calc-total">Their total <b id="theirTotal">0</b></div></div>
+        </div>
+        <div class="result" id="tradeResult"><strong>Add items to compare</strong><p>Your trade result will appear here.</p></div>
+      </section>
+
+      <section class="section" id="giveaways">
+        <div class="section-head"><div><h2>Community giveaways</h2><p>See current events and find out how to enter.</p></div><span class="tag yellow">GIVEAWAYS</span></div>
+        <div class="giveaway-grid" id="giveawayList"></div>
+        <div class="note">Giveaway entry will be enabled after secure Discord sign-in and the giveaway database are connected.</div>
+      </section>
+
+      <section class="section" id="account">
+        <div class="section-head"><div><h2>Your account</h2><p>Sign in with Discord to manage your profile and giveaway entries.</p></div></div>
+        <div class="panel give-card"><div class="give-top"><div><h3>Connect your Discord account</h3><p>Discord sign-in is not connected yet. The button will be activated after the secure authentication setup.</p></div><div class="prize-icon">◎</div></div><button class="btn btn-primary" id="accountBtn">Discord login setup coming next</button></div>
+      </section>
+    </main>
+    <footer><span>© 2026 TRADEHUB</span><span>Community-driven values · Trade responsibly</span></footer>
+  </div>
 </div>
-<div>
-<h3>Their offer</h3>
-<select id="theirs" onchange="calculate()"></select>
-</div>
-</div>
-<div class="result" id="result">Select items to calculate a trade.</div>
-</div>
-</section>
-
-<section class="section" id="giveaways">
-<div class="giveaway">
-<h2>Community Giveaways</h2>
-<p>Participate in exclusive community giveaways and win amazing prizes.</p>
-<button onclick="alert('Giveaway entries will be available after Discord integration.')">View Giveaways</button>
-</div>
-</section>
-</main>
-
-<footer>
-TRADEHUB © 2026 · Community Trading Platform
-</footer>
 
 <script>
-const data=[
-{name:"Crimson",rarity:"Divine",demand:"High",value:150000000,icon:"🔴"},
-{name:"Divino",rarity:"Secret",demand:"Medium",value:120000000,icon:"💎"},
-{name:"Scythe",rarity:"Mythic",demand:"High",value:80000000,icon:"⚔️"},
-{name:"Phantom",rarity:"Legendary",demand:"Low",value:45000000,icon:"👻"}
+/*
+  EASY UPDATES:
+  Edit ITEMS to change the value list.
+  Edit GIVEAWAYS to change the giveaway cards.
+  Keep values as numbers (no commas or letters).
+*/
+const ITEMS = [
+  {name:"Crimson", icon:"◆", rarity:"Divine", demand:"High", value:150000000, updated:"Demo"},
+  {name:"Divino", icon:"✦", rarity:"Secret", demand:"Medium", value:120000000, updated:"Demo"},
+  {name:"Scythe", icon:"◈", rarity:"Mythic", demand:"High", value:80000000, updated:"Demo"},
+  {name:"Phantom", icon:"◇", rarity:"Legendary", demand:"Low", value:45000000, updated:"Demo"}
 ];
-
-function format(n){return n.toLocaleString("en-US")}
+const GIVEAWAYS = [
+  {title:"Community prize giveaway", prize:"Mystery in-game prize", entries:"Discord members", status:"Coming soon", icon:"🎁"},
+  {title:"Weekly trading event", prize:"Featured item prize", entries:"Community event", status:"Coming soon", icon:"✧"}
+];
+const fmt = n => Number(n).toLocaleString("en-US");
+const safe = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderItems(){
-const q=document.getElementById("search").value.toLowerCase();
-document.getElementById("items").innerHTML=data.filter(x=>x.name.toLowerCase().includes(q)).map(x=>`
-<div class="card">
-<div class="item-icon">${x.icon}</div>
-<strong>${x.name}</strong>
-<p class="muted">${x.rarity} · ${x.demand} demand</p>
-<div class="value">${format(x.value)}</div>
-<p class="muted">Last updated: Demo data</p>
-</div>`).join("");
+  const q=document.getElementById("itemSearch").value.toLowerCase();
+  const r=document.getElementById("rarityFilter").value;
+  const rows=ITEMS.filter(x=>x.name.toLowerCase().includes(q)&&(!r||x.rarity===r));
+  document.getElementById("itemsBody").innerHTML=rows.length?rows.map(x=>`<tr><td><div class="item-name"><span class="item-icon">${safe(x.icon||"◇")}</span>${safe(x.name)}</div></td><td><span class="tag purple">${safe(x.rarity)}</span></td><td><span class="tag ${x.demand==="High"?"green":x.demand==="Medium"?"yellow":""}">${safe(x.demand)}</span></td><td class="value">${fmt(x.value)}</td><td style="color:#858da0">${safe(x.updated)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No items found.</td></tr>`;
 }
-function setup(){
-["mine","theirs"].forEach(id=>{
-document.getElementById(id).innerHTML=data.map((x,i)=>`<option value="${i}">${x.name} — ${format(x.value)}</option>`).join("");
-});
-calculate();
+function renderPickers(){
+  ["yourPicker","theirPicker"].forEach(id=>{
+    document.getElementById(id).innerHTML=ITEMS.map((x,i)=>`<label class="pick"><input type="checkbox" data-side="${id}" value="${i}"><span class="pick-name">${safe(x.name)}</span><span class="pick-value">${fmt(x.value)}</span></label>`).join("");
+  });
 }
-function calculate(){
-const a=data[document.getElementById("mine").value];
-const b=data[document.getElementById("theirs").value];
-const diff=a.value-b.value;
-const percent=Math.abs(diff)/b.value*100;
-document.getElementById("result").innerHTML=`
-<h2>${diff>0?"Your offer is higher":diff<0?"Their offer is higher":"Equal trade"}</h2>
-<p>Difference: ${format(Math.abs(diff))}</p>
-<p>${percent.toFixed(1)}% difference</p>`;
+function updateTrade(){
+  const selected=id=>[...document.querySelectorAll(`input[data-side="${id}"]:checked`)].map(el=>ITEMS[Number(el.value)]);
+  const a=selected("yourPicker"),b=selected("theirPicker");
+  const av=a.reduce((s,x)=>s+x.value,0),bv=b.reduce((s,x)=>s+x.value,0),diff=av-bv;
+  document.getElementById("yourTotal").textContent=fmt(av);
+  document.getElementById("theirTotal").textContent=fmt(bv);
+  document.getElementById("yourCount").textContent=`${a.length} selected`;
+  document.getElementById("theirCount").textContent=`${b.length} selected`;
+  const result=document.getElementById("tradeResult");
+  if(!a.length&&!b.length){result.innerHTML="<strong>Add items to compare</strong><p>Your trade result will appear here.</p>";return}
+  const title=diff>0?"Their offer is worth less":diff<0?"Their offer is worth more":"Both offers are equal";
+  const detail=diff===0?"The total values match.":`${fmt(Math.abs(diff))} value difference (${(Math.abs(diff)/Math.max(av,bv)*100).toFixed(1)}% of the higher offer).`;
+  result.innerHTML=`<strong>${title}</strong><p>${detail} This is a value comparison, not a guarantee of trade demand.</p>`;
 }
-renderItems();
-setup();
+function renderGiveaways(){
+  document.getElementById("giveawayList").innerHTML=GIVEAWAYS.map((g,i)=>`<article class="panel give-card ${i===0?"featured":""}"><div class="give-top"><div class="prize-icon">${safe(g.icon)}</div><span class="tag yellow">${safe(g.status)}</span></div><h3>${safe(g.title)}</h3><p>${safe(g.prize)}</p><div class="give-meta"><span>◎ ${safe(g.entries)}</span></div><button class="btn" disabled style="opacity:.65;cursor:not-allowed">Entry opening soon</button></article>`).join("");
+}
+const rarities=[...new Set(ITEMS.map(x=>x.rarity))];
+document.getElementById("rarityFilter").innerHTML='<option value="">All rarities</option>'+rarities.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
+document.getElementById("itemCount").textContent=ITEMS.length;
+document.getElementById("giveCount").textContent=GIVEAWAYS.filter(g=>g.status==="Open").length;
+document.getElementById("itemSearch").addEventListener("input",renderItems);
+document.getElementById("rarityFilter").addEventListener("change",renderItems);
+document.addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"][data-side]'))updateTrade()});
+document.getElementById("discordBtn").addEventListener("click",()=>alert("Discord sign-in will be connected in the next setup step. This button does not collect your password."));
+document.getElementById("accountBtn").addEventListener("click",()=>alert("Next step: connect secure Discord OAuth sign-in."));
+renderItems();renderPickers();renderGiveaways();updateTrade();
 </script>
 </body>
 </html>
