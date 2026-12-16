@@ -3,258 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0d12">
-<title>TradeHub — Game Trading</title>
+<meta name="theme-color" content="#080b13">
+<meta name="description" content="PixelNow — community values, trade tools and giveaways.">
+<title>PixelNow — Community Trading Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0d12;--panel:#11141c;--panel2:#171b25;--line:#252b38;
-  --text:#f4f5f8;--muted:#9299aa;--accent:#9b7cff;--accent2:#7656df;
-  --green:#51d6a0;--red:#ff7777;--yellow:#f2c879;--radius:16px;
+  color-scheme:dark;
+  --bg:#080b13;--surface:#0e1421;--surface-2:#121b2b;--surface-3:#172338;
+  --line:rgba(163,181,219,.12);--line-strong:rgba(163,181,219,.2);
+  --text:#f3f6ff;--muted:#8c9ab2;--soft:#b7c2d8;
+  --accent:#8b7cff;--accent-2:#56c8ff;--green:#50d6a0;--yellow:#f5c76d;--red:#ff7c91;
+  --radius:18px;--shadow:0 24px 80px rgba(0,0,0,.28);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.app{min-height:100vh;display:grid;grid-template-columns:236px 1fr}
-.sidebar{position:sticky;top:0;height:100vh;padding:25px 16px;background:#0e1017;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 30px;font-size:19px;font-weight:800;letter-spacing:.5px}
-.brand-mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(145deg,#b49aff,#7352db);display:grid;place-items:center;color:#fff;font-weight:900}
-.nav-label{padding:0 11px;margin:14px 0 8px;color:#687083;font-size:10px;font-weight:800;letter-spacing:1.5px}
-.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#a6adbd;font-size:13px;font-weight:600}
-.nav a:hover,.nav a.active{background:#1b1c2b;color:#fff}
-.nav a.active{box-shadow:inset 2px 0 var(--accent)}
-.nav-icon{width:18px;text-align:center;color:#a78bfa}
-.sidebar-bottom{margin-top:auto;padding:14px 11px;color:#737b8d;font-size:11px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.ambient{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% -20%,#18264a 0%,transparent 55%),#080b13}
+.ambient:before,.ambient:after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(100px);opacity:.2;animation:drift 18s ease-in-out infinite alternate}
+.ambient:before{background:#6248ff;top:-280px;left:-220px}
+.ambient:after{background:#168cc9;right:-300px;top:25%;animation-delay:-8s}
+.grid-overlay{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(143,164,208,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,164,208,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+@keyframes drift{to{transform:translate(90px,75px) scale(1.18)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(80,214,160,.25)}50%{box-shadow:0 0 0 6px rgba(80,214,160,0)}}
+@keyframes shimmer{to{background-position:200% center}}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:25px 17px;background:rgba(9,13,23,.78);border-right:1px solid var(--line);backdrop-filter:blur(22px);z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 10px 34px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.7px}
+.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#a99aff,#6455e8 55%,#43b8e9);box-shadow:0 8px 25px #7565e944;color:white;font-size:19px}
+.brand span{color:#a99aff}
+.nav-label{padding:0 12px;margin:14px 0 9px;color:#596982;font-size:10px;font-weight:700;letter-spacing:1.7px}
+.nav{display:grid;gap:5px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:12px;color:#91a0b9;font-weight:600;font-size:13px;transition:.2s ease}
+.nav a:hover{background:rgba(255,255,255,.04);color:white}
+.nav a.active{color:#fff;background:linear-gradient(100deg,rgba(139,124,255,.18),rgba(86,200,255,.06));border-color:rgba(139,124,255,.18)}
+.nav-icon{width:20px;text-align:center;color:#a99aff;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding:16px 12px 5px;color:#62718a;font-size:11px;line-height:1.7}
+.sidebar-bottom b{display:block;color:#9cabc3;font-weight:600;margin-bottom:3px}
 .main{min-width:0}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(11,13,18,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb b{color:#fff}
-.top-actions{display:flex;align-items:center;gap:10px}
-.status{font-size:11px;color:var(--green);background:#10251f;border:1px solid #1d483b;padding:6px 10px;border-radius:30px}
-.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:700}
-.btn:hover{border-color:#6551a5}
-.btn-primary{background:linear-gradient(135deg,#9c7cff,#7353dc);border:0}
-.content{max-width:1320px;margin:0 auto;padding:34px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;padding:27px 28px;margin-bottom:25px;border:1px solid #302b47;border-radius:20px;background:radial-gradient(ellipse at 80% 10%,rgba(139,104,255,.19),transparent 42%),linear-gradient(120deg,#171522,#11141c 70%)}
-.eyebrow{color:#b5a1ff;font-size:10px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.3px;line-height:1.12;margin:10px 0}
-.hero p{margin:0;color:var(--muted);max-width:560px;font-size:13px}
-.hero-badge{flex-shrink:0;border:1px solid #46376d;background:#211a36;color:#c7b8ff;padding:10px 13px;border-radius:11px;font-size:11px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
-.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.stat{padding:17px 19px}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.5px}.stat-note{font-size:10px;color:#777f90;margin-top:2px}
-.section{margin:30px 0 38px;scroll-margin-top:90px}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:15px}
-.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.search-wrap{display:flex;gap:10px;margin-bottom:13px}
-.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:#fff;padding:12px 14px;outline:none}
-.search:focus,input:focus,select:focus{border-color:#8065d9}
-.filter{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:#c9cddd;padding:0 12px}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th{text-align:left;color:#777f91;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;padding:13px 16px;border-bottom:1px solid var(--line)}
-td{padding:13px 16px;border-bottom:1px solid #202531;font-size:12px}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#171b25}
-.item-name{display:flex;align-items:center;gap:11px;font-weight:700}
-.item-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#252039;font-size:17px}
-.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#202532;color:#c5cada;font-size:10px;font-weight:700}
-.tag.purple{background:#2b2146;color:#c8b8ff}.tag.green{background:#142c25;color:#7ce0b8}.tag.yellow{background:#30291c;color:#f2d08b}
-.value{font-weight:800;color:#c4b3ff;font-variant-numeric:tabular-nums}
-.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.topbar{height:76px;position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,52px);border-bottom:1px solid var(--line);background:rgba(8,11,19,.72);backdrop-filter:blur(22px)}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#e9edfa;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:12px}
+.online{display:flex;align-items:center;gap:8px;color:#91d9bd;font-size:11px;font-weight:700;letter-spacing:.4px}
+.online i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2.2s infinite}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-strong);border-radius:11px;padding:10px 15px;background:rgba(255,255,255,.045);color:#edf1ff;font-size:12px;font-weight:700;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(139,124,255,.55);background:rgba(139,124,255,.1)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-primary{border:0;background:linear-gradient(115deg,#8875ff,#5b8cf6 60%,#43bde4);box-shadow:0 8px 25px rgba(105,111,255,.22);color:white}
+.btn-primary:hover{background:linear-gradient(115deg,#9988ff,#6b9cff 60%,#55c8ee);box-shadow:0 10px 30px rgba(105,111,255,.32)}
+.content{width:min(1440px,100%);margin:0 auto;padding:34px clamp(18px,4vw,52px) 55px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:30px;min-height:270px;padding:clamp(27px,4vw,48px);margin:8px 0 22px;border:1px solid rgba(156,145,255,.22);border-radius:25px;background:linear-gradient(112deg,rgba(20,25,46,.97),rgba(14,24,43,.91) 58%,rgba(17,35,55,.9));box-shadow:var(--shadow);animation:rise .7s both}
+.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:0;top:-230px;border-radius:50%;background:radial-gradient(circle,rgba(133,112,255,.35),transparent 68%)}
+.hero:after{content:"";position:absolute;z-index:-1;right:9%;bottom:-180px;width:320px;height:320px;border:1px solid rgba(142,163,255,.15);border-radius:50%;box-shadow:0 0 0 35px rgba(142,163,255,.025),0 0 0 75px rgba(142,163,255,.02)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#b8adff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.eyebrow:before{content:"";width:19px;height:1px;background:#9c8cff}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(34px,5vw,54px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-2.2px;margin:16px 0}
+.gradient-text{background:linear-gradient(100deg,#b7aaff,#79cfff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:530px;margin:0;color:#9caac2;font-size:14px;line-height:1.8}
+.hero-side{position:relative;z-index:1;flex-shrink:0;width:190px;text-align:center}
+.hero-orb{width:116px;height:116px;margin:0 auto 13px;display:grid;place-items:center;border-radius:34px;background:linear-gradient(145deg,rgba(164,148,255,.2),rgba(64,177,231,.08));border:1px solid rgba(174,166,255,.25);box-shadow:inset 0 0 35px rgba(142,125,255,.12),0 15px 55px rgba(88,93,220,.14);font-size:48px;transform:rotate(-7deg);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(1deg)}}
+.hero-side small{color:#8595b1;font-size:10px;letter-spacing:1.4px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 38px;animation:rise .7s .08s both}
+.stat,.panel{background:linear-gradient(145deg,rgba(17,26,42,.94),rgba(13,19,31,.94));border:1px solid var(--line);border-radius:var(--radius)}
+.stat{position:relative;overflow:hidden;padding:19px 20px}
+.stat:after{content:"";position:absolute;right:-30px;top:-42px;width:110px;height:110px;border-radius:50%;background:rgba(139,124,255,.07);filter:blur(2px)}
+.stat-label{color:#8291aa;font-size:10px;font-weight:700;letter-spacing:1.25px}
+.stat-value{font:700 27px "Space Grotesk",sans-serif;margin-top:7px;letter-spacing:-.7px}
+.stat-note{margin-top:3px;color:#62718a;font-size:10px}
+.section{margin:38px 0 44px;scroll-margin-top:96px;animation:rise .65s both}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+.section-head h2{font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.5px;margin:0}
+.section-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(139,124,255,.1);border:1px solid rgba(139,124,255,.16);color:#bcb1ff;font-size:9px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.pill.green{color:#8be0bc;background:rgba(80,214,160,.08);border-color:rgba(80,214,160,.15)}
+.pill.yellow{color:#f3ce84;background:rgba(245,199,109,.08);border-color:rgba(245,199,109,.15)}
+.search-wrap{display:flex;gap:10px;margin-bottom:12px}
+.search,.filter{min-height:44px;border:1px solid var(--line);border-radius:11px;background:rgba(14,20,33,.92);color:#edf1ff;padding:0 14px;outline:none}
+.search{flex:1;min-width:0}.search::placeholder{color:#64738c}
+.filter{min-width:150px;color:#b7c2d8}.search:focus,.filter:focus{border-color:rgba(139,124,255,.7);box-shadow:0 0 0 3px rgba(139,124,255,.09)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:rgba(13,19,31,.85)}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{text-align:left;padding:14px 17px;border-bottom:1px solid var(--line);color:#64738d;font-size:9px;font-weight:800;letter-spacing:1.25px;text-transform:uppercase}
+td{padding:13px 17px;border-bottom:1px solid rgba(163,181,219,.07);font-size:12px;color:#c6d0e2}
+tbody tr{transition:background .18s}tbody tr:hover{background:rgba(139,124,255,.055)}tbody tr:last-child td{border-bottom:0}
+.item-name{display:flex;align-items:center;gap:11px;font-weight:700;color:#eef2ff}
+.item-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#292747,#182d43);color:#c4baff;font-size:16px}
+.tag{display:inline-flex;padding:4px 8px;border-radius:7px;background:#1c293b;color:#b8c5dc;font-size:10px;font-weight:700}
+.tag.purple{background:rgba(139,124,255,.12);color:#c4b8ff}.tag.green{background:rgba(80,214,160,.1);color:#83dfb8}.tag.yellow{background:rgba(245,199,109,.1);color:#f0ce8c}
+.value{color:#c2b7ff;font-weight:800;font-variant-numeric:tabular-nums}
+.empty{padding:28px;text-align:center;color:var(--muted)}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.calc-side{padding:17px}
-.calc-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;font-weight:800;font-size:13px}
-.calc-title span{color:var(--muted);font-size:10px;font-weight:500}
-.item-picker{display:grid;gap:8px;max-height:260px;overflow:auto}
-.pick{display:flex;align-items:center;gap:10px;padding:9px;background:#171b25;border:1px solid #262c39;border-radius:9px;font-size:11px}
-.pick input{accent-color:var(--accent)}
-.pick-name{flex:1;font-weight:700}
-.pick-value{color:#c4b3ff;font-weight:700}
-.calc-total{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.calc-total b{font-size:16px;color:#fff}
-.result{margin-top:14px;padding:17px;border-radius:12px;background:#171b25;border:1px solid var(--line);text-align:center}
-.result strong{display:block;font-size:17px;margin-bottom:3px}.result p{margin:0;color:var(--muted);font-size:11px}
-.giveaway-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.give-card{padding:20px;position:relative;overflow:hidden}
-.give-card.featured{background:radial-gradient(ellipse at 90% 0,rgba(143,107,255,.2),transparent 45%),var(--panel)}
-.give-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.prize-icon{width:42px;height:42px;border-radius:12px;background:#2a2142;display:grid;place-items:center;font-size:20px}
-.give-card h3{margin:0 0 5px;font-size:15px}.give-card p{margin:0;color:var(--muted);font-size:11px}
-.give-meta{display:flex;gap:18px;margin:17px 0;color:#aab1c0;font-size:10px}
+.calc-side{padding:18px}
+.calc-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:11px;font-weight:800;letter-spacing:.7px}
+.calc-title span{color:#7787a1;font-size:10px;font-weight:500;letter-spacing:0}
+.item-picker{display:grid;gap:7px;max-height:260px;overflow:auto;padding-right:3px}
+.pick{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid rgba(163,181,219,.09);border-radius:10px;background:rgba(255,255,255,.025);font-size:11px;transition:.18s}
+.pick:hover{border-color:rgba(139,124,255,.35);background:rgba(139,124,255,.05)}
+.pick input{accent-color:var(--accent);width:14px;height:14px}
+.pick-name{flex:1;font-weight:700;color:#cbd5e8}.pick-value{color:#bcb1ff;font-weight:700;font-variant-numeric:tabular-nums}
+.calc-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);color:#8291aa;font-size:11px}
+.calc-total b{font:700 19px "Space Grotesk",sans-serif;color:#f3f6ff}
+.result{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(100deg,rgba(139,124,255,.08),rgba(86,200,255,.035));text-align:center}
+.result strong{display:block;margin-bottom:4px;font:700 16px "Space Grotesk",sans-serif}.result p{margin:0;color:#91a0b9;font-size:11px}
+.giveaway-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.give-card{position:relative;overflow:hidden;padding:21px}
+.give-card.featured{background:radial-gradient(ellipse at 95% 0,rgba(139,124,255,.15),transparent 48%),linear-gradient(145deg,#151b30,#101725)}
+.give-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.prize-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:rgba(139,124,255,.13);border:1px solid rgba(139,124,255,.16);font-size:20px}
+.give-card h3{margin:0 0 5px;font:700 15px "Space Grotesk",sans-serif}
+.give-card p{margin:0;color:#8998b1;font-size:11px}
+.give-meta{display:flex;gap:18px;margin:17px 0;color:#aab7cc;font-size:10px}
 .give-card .btn{width:100%}
-.note{font-size:10px;color:#778092;margin-top:10px}
-footer{border-top:1px solid var(--line);padding:23px 34px;color:#697184;font-size:10px;display:flex;justify-content:space-between}
-.mobile-brand{display:none}
-@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-brand{display:block;font-weight:800;color:#b49aff}.topbar{padding:0 18px}.content{padding:20px}.hero{padding:22px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:19px}}
-@media(max-width:580px){.hero{display:block}.hero-badge{display:inline-block;margin-top:17px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.calc-grid,.giveaway-grid{grid-template-columns:1fr}.topbar{height:62px}.status{display:none}.content{padding:15px}.section-head{align-items:flex-start;flex-direction:column}.search-wrap{flex-direction:column}.filter{height:42px}footer{padding:20px;gap:8px;flex-direction:column}}
-
-.account-panel{padding:22px}
+.note{margin-top:10px;color:#64738a;font-size:10px}
+.account-panel{padding:23px}
+.profile-heading{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.profile-avatar{width:62px;height:62px;object-fit:cover;border-radius:18px;background:#222b40;border:1px solid rgba(166,155,255,.35)}
+.profile-identity h3{font:700 17px "Space Grotesk",sans-serif;margin:0 0 2px}
+.profile-identity p{color:#8493ac;font-size:11px;margin:0 0 8px}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.profile-details>div{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);min-width:0}
+.profile-details span{display:block;margin-bottom:5px;color:#66758d;font-size:9px;font-weight:800;letter-spacing:1px}
+.profile-details strong{display:block;color:#dce4f4;font-size:11px;overflow-wrap:anywhere}
 .account-profile[hidden]{display:none}
-.profile-heading{display:flex;align-items:center;gap:15px;margin-bottom:20px}
-.profile-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#252039;border:2px solid #46376d}
-.profile-identity h3{margin:0 0 3px;font-size:17px}
-.profile-identity p{margin:0 0 8px;color:var(--muted);font-size:11px}
-.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.profile-details>div{padding:13px;background:#171b25;border:1px solid var(--line);border-radius:10px;min-width:0}
-.profile-details span{display:block;color:#777f91;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:6px}
-.profile-details strong{display:block;color:#e8e9ef;font-size:11px;overflow-wrap:anywhere}
-.account-profile .btn{min-width:110px}
-#discordBtn:disabled,#accountBtn:disabled,#accountLogoutBtn:disabled{opacity:.65;cursor:wait}
-@media(max-width:580px){.profile-details{grid-template-columns:1fr}.profile-heading{align-items:flex-start}}
+footer{display:flex;justify-content:space-between;gap:12px;padding:22px clamp(18px,4vw,52px);border-top:1px solid var(--line);color:#63718a;font-size:10px}
+.mobile-brand{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-brand{display:inline;color:#b6aaff;font:700 16px "Space Grotesk",sans-serif;margin-right:12px}.content{padding-top:24px}}
+@media(max-width:620px){.topbar{height:64px;padding:0 15px}.online{display:none}.content{padding:17px 14px 40px}.hero{display:block;min-height:0;padding:25px 22px}.hero-side{display:none}h1{font-size:38px}.hero p{font-size:12px}.stats{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:30px}.stat{padding:14px}.stat:last-child{grid-column:span 2}.stat-value{font-size:22px}.section-head{align-items:flex-start;flex-direction:column}.search-wrap{flex-direction:column}.filter{width:100%}.calc-grid,.giveaway-grid{grid-template-columns:1fr}.profile-details{grid-template-columns:1fr}footer{flex-direction:column}.section{margin:31px 0 38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="ambient"></div><div class="grid-overlay"></div>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">T</div> TRADEHUB</div>
+    <a class="brand" href="#home" aria-label="PixelNow home"><div class="brand-mark">P</div>Pixel<span>Now</span></a>
     <div class="nav-label">WORKSPACE</div>
-    <nav class="nav">
-      <a class="active" href="#home"><span class="nav-icon">⌂</span> Overview</a>
-      <a href="#values"><span class="nav-icon">◈</span> Item values</a>
-      <a href="#calculator"><span class="nav-icon">⇄</span> Trade calculator</a>
-      <a href="#giveaways"><span class="nav-icon">✧</span> Giveaways</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="#home"><span class="nav-icon">⌂</span>Overview</a>
+      <a href="#values"><span class="nav-icon">◈</span>Item values</a>
+      <a href="#calculator"><span class="nav-icon">⇄</span>Trade calculator</a>
+      <a href="#giveaways"><span class="nav-icon">✧</span>Giveaways</a>
     </nav>
     <div class="nav-label">COMMUNITY</div>
-    <nav class="nav">
-      <a href="#account"><span class="nav-icon">◎</span> My account</a>
-    </nav>
-    <div class="sidebar-bottom">Independent community value tracker<br>Values may change over time.</div>
+    <nav class="nav"><a href="#account"><span class="nav-icon">◎</span>My account</a></nav>
+    <div class="sidebar-bottom"><b>Built for the community.</b>Community-driven values and trading tools. Values can change over time.</div>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <div class="breadcrumb"><span class="mobile-brand">TRADEHUB</span><span class="desktop-crumb">Workspace / </span><b>Overview</b></div>
-      <div class="top-actions"><span class="status">● SYSTEM ONLINE</span><button class="btn btn-primary" id="discordBtn">Login with Discord</button></div>
+      <div class="crumb"><span class="mobile-brand">PixelNow</span><span class="desktop-crumb">Workspace&nbsp; / &nbsp;</span><b>Overview</b></div>
+      <div class="top-actions"><span class="online"><i></i> ALL SYSTEMS OPERATIONAL</span><button class="btn btn-primary" id="discordBtn">◎ &nbsp; Login with Discord</button></div>
     </header>
 
     <main class="content" id="home">
       <section class="hero">
-        <div><div class="eyebrow">THE COMMUNITY TRADING HUB</div><h1>Know your values.<br><span style="color:#b49aff">Make better trades.</span></h1><p>Look up item values, compare trade offers and keep up with community giveaways — all in one place.</p></div>
-        <div class="hero-badge">✦ COMMUNITY VALUE TRACKER</div>
+        <div>
+          <div class="eyebrow">THE COMMUNITY TRADING PLATFORM</div>
+          <h1>Trade smarter.<br><span class="gradient-text">Stay ahead.</span></h1>
+          <p>Everything your trading community needs, in one place. Explore item values, compare offers and keep up with the latest giveaways.</p>
+        </div>
+        <div class="hero-side"><div class="hero-orb">✦</div><small>YOUR COMMUNITY. YOUR MARKET.</small></div>
       </section>
 
-      <section class="stats">
+      <section class="stats" aria-label="Platform statistics">
         <div class="stat"><div class="stat-label">ITEMS TRACKED</div><div class="stat-value" id="itemCount">—</div><div class="stat-note">In the value database</div></div>
         <div class="stat"><div class="stat-label">ACTIVE GIVEAWAYS</div><div class="stat-value" id="giveCount">—</div><div class="stat-note">Open community events</div></div>
-        <div class="stat"><div class="stat-label">VALUE UPDATES</div><div class="stat-value">COMMUNITY</div><div class="stat-note">Values are maintained by admins</div></div>
+        <div class="stat"><div class="stat-label">VALUE UPDATES</div><div class="stat-value" style="font-size:20px">COMMUNITY</div><div class="stat-note">Maintained by the community team</div></div>
       </section>
 
       <section class="section" id="values">
-        <div class="section-head"><div><h2>Item value database</h2><p>Search items and compare their current community values.</p></div><span class="tag purple">LIVE DATABASE UI</span></div>
-        <div class="search-wrap"><input class="search" id="itemSearch" placeholder="⌕  Search by item name..." autocomplete="off"><select class="filter" id="rarityFilter"><option value="">All rarities</option></select></div>
-        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Rarity</th><th>Demand</th><th>Value</th><th>Updated</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
-        <div class="note">Demo entries are placeholders. Replace them with your game's real items before launch.</div>
+        <div class="section-head"><div><h2>Item value database</h2><p>Find an item and check its current community value.</p></div><span class="pill">◈ &nbsp; VALUE TRACKER</span></div>
+        <div class="search-wrap"><input class="search" id="itemSearch" placeholder="⌕  Search for an item..." autocomplete="off" aria-label="Search items"><select class="filter" id="rarityFilter" aria-label="Filter by rarity"><option value="">All rarities</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Rarity</th><th>Demand</th><th>Value</th><th>Last updated</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+        <div class="note">The included entries are demo data. Replace them with your verified game values before publishing.</div>
       </section>
 
       <section class="section" id="calculator">
-        <div class="section-head"><div><h2>Trade calculator</h2><p>Select multiple items on each side to compare total values.</p></div><span class="tag green">MULTI-ITEM</span></div>
+        <div class="section-head"><div><h2>Trade calculator</h2><p>Add items to both sides to compare the total value of an offer.</p></div><span class="pill green">⇄ &nbsp; LIVE COMPARISON</span></div>
         <div class="calc-grid">
           <div class="panel calc-side"><div class="calc-title">YOUR OFFER <span id="yourCount">0 selected</span></div><div class="item-picker" id="yourPicker"></div><div class="calc-total">Your total <b id="yourTotal">0</b></div></div>
           <div class="panel calc-side"><div class="calc-title">THEIR OFFER <span id="theirCount">0 selected</span></div><div class="item-picker" id="theirPicker"></div><div class="calc-total">Their total <b id="theirTotal">0</b></div></div>
         </div>
-        <div class="result" id="tradeResult"><strong>Add items to compare</strong><p>Your trade result will appear here.</p></div>
+        <div class="result" id="tradeResult"><strong>Add items to compare</strong><p>Your trade comparison will appear here.</p></div>
       </section>
 
       <section class="section" id="giveaways">
-        <div class="section-head"><div><h2>Community giveaways</h2><p>See current events and find out how to enter.</p></div><span class="tag yellow">GIVEAWAYS</span></div>
+        <div class="section-head"><div><h2>Community giveaways</h2><p>Discover current events and upcoming community prizes.</p></div><span class="pill yellow">✧ &nbsp; GIVEAWAYS</span></div>
         <div class="giveaway-grid" id="giveawayList"></div>
-        <div class="note">Giveaway entry will be enabled when the giveaway database is connected.</div>
+        <div class="note">Giveaway entry will become available when the giveaway database is connected.</div>
       </section>
 
       <section class="section" id="account">
-        <div class="section-head"><div><h2>Your account</h2><p>Your Discord profile and account details appear here when you sign in.</p></div></div>
-        <div class="panel give-card account-panel" id="accountPanel">
+        <div class="section-head"><div><h2>Your account</h2><p>Connect Discord to view your linked account details.</p></div></div>
+        <div class="panel account-panel" id="accountPanel">
           <div class="account-empty" id="accountEmpty">
-            <div class="give-top">
-              <div><h3>Connect your Discord account</h3><p>Sign in securely with Discord to access your profile and future community features.</p></div>
-              <div class="prize-icon">◎</div>
-            </div>
+            <div class="give-top"><div><h3 style="font:700 16px 'Space Grotesk',sans-serif;margin:0 0 5px">Connect your Discord account</h3><p style="color:var(--muted);font-size:11px;margin:0">Sign in securely with Discord to access your profile and future community features.</p></div><div class="prize-icon">◎</div></div>
             <button class="btn btn-primary" id="accountBtn" type="button">Continue with Discord</button>
           </div>
           <div class="account-profile" id="accountProfile" hidden>
-            <div class="profile-heading">
-              <img class="profile-avatar" id="profileAvatar" alt="Discord profile picture">
-              <div class="profile-identity">
-                <h3 id="profileName">Discord user</h3>
-                <p id="profileHandle">Signed in with Discord</p>
-                <span class="tag green">ACCOUNT CONNECTED</span>
-              </div>
-            </div>
-            <div class="profile-details">
-              <div><span>DISCORD ID</span><strong id="profileDiscordId">—</strong></div>
-              <div><span>ACCOUNT CREATED</span><strong id="profileCreated">—</strong></div>
-            </div>
+            <div class="profile-heading"><img class="profile-avatar" id="profileAvatar" alt="Discord profile picture"><div class="profile-identity"><h3 id="profileName">Discord user</h3><p id="profileHandle">Signed in with Discord</p><span class="tag green">ACCOUNT CONNECTED</span></div></div>
+            <div class="profile-details"><div><span>DISCORD ID</span><strong id="profileDiscordId">—</strong></div><div><span>ACCOUNT CREATED</span><strong id="profileCreated">—</strong></div></div>
             <button class="btn" id="accountLogoutBtn" type="button">Log out</button>
           </div>
         </div>
       </section>
     </main>
-    <footer><span>© 2026 TRADEHUB</span><span>Community-driven values · Trade responsibly</span></footer>
+    <footer><span>© 2026 PixelNow</span><span>Community-powered values · Trade responsibly</span></footer>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  EASY UPDATES:
-  Edit ITEMS to change the value list.
-  Edit GIVEAWAYS to change the giveaway cards.
-  Keep values as numbers (no commas or letters).
-*/
+"use strict";
+
+/* =========================================================
+   1. SITE DATA
+   Replace these demo entries with your real game data.
+   Keep values numeric (without commas or symbols).
+   ========================================================= */
 const ITEMS = [
-  {name:"Crimson", icon:"◆", rarity:"Divine", demand:"High", value:150000000, updated:"Demo"},
-  {name:"Divino", icon:"✦", rarity:"Secret", demand:"Medium", value:120000000, updated:"Demo"},
-  {name:"Scythe", icon:"◈", rarity:"Mythic", demand:"High", value:80000000, updated:"Demo"},
-  {name:"Phantom", icon:"◇", rarity:"Legendary", demand:"Low", value:45000000, updated:"Demo"}
+  {name:"Crimson",icon:"◆",rarity:"Divine",demand:"High",value:150000000,updated:"Demo"},
+  {name:"Divino",icon:"✦",rarity:"Secret",demand:"Medium",value:120000000,updated:"Demo"},
+  {name:"Scythe",icon:"◈",rarity:"Mythic",demand:"High",value:80000000,updated:"Demo"},
+  {name:"Phantom",icon:"◇",rarity:"Legendary",demand:"Low",value:45000000,updated:"Demo"}
 ];
+
 const GIVEAWAYS = [
-  {title:"Community prize giveaway", prize:"Mystery in-game prize", entries:"Discord members", status:"Coming soon", icon:"🎁"},
-  {title:"Weekly trading event", prize:"Featured item prize", entries:"Community event", status:"Coming soon", icon:"✧"}
+  {title:"Community prize giveaway",prize:"Mystery in-game prize",entries:"Discord members",status:"Coming soon",icon:"🎁"},
+  {title:"Weekly trading event",prize:"Featured item prize",entries:"Community event",status:"Coming soon",icon:"✧"}
 ];
-const fmt = n => Number(n).toLocaleString("en-US");
-const safe = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderItems(){
-  const q=document.getElementById("itemSearch").value.toLowerCase();
-  const r=document.getElementById("rarityFilter").value;
-  const rows=ITEMS.filter(x=>x.name.toLowerCase().includes(q)&&(!r||x.rarity===r));
-  document.getElementById("itemsBody").innerHTML=rows.length?rows.map(x=>`<tr><td><div class="item-name"><span class="item-icon">${safe(x.icon||"◇")}</span>${safe(x.name)}</div></td><td><span class="tag purple">${safe(x.rarity)}</span></td><td><span class="tag ${x.demand==="High"?"green":x.demand==="Medium"?"yellow":""}">${safe(x.demand)}</span></td><td class="value">${fmt(x.value)}</td><td style="color:#858da0">${safe(x.updated)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No items found.</td></tr>`;
+
+/* =========================================================
+   2. SHARED HELPERS
+   ========================================================= */
+const formatNumber = value => Number(value).toLocaleString("en-US");
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+
+function setText(id, value) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value;
 }
-function renderPickers(){
-  ["yourPicker","theirPicker"].forEach(id=>{
-    document.getElementById(id).innerHTML=ITEMS.map((x,i)=>`<label class="pick"><input type="checkbox" data-side="${id}" value="${i}"><span class="pick-name">${safe(x.name)}</span><span class="pick-value">${fmt(x.value)}</span></label>`).join("");
+
+/* =========================================================
+   3. ITEM VALUES + SEARCH + RARITY FILTER
+   ========================================================= */
+function renderItems() {
+  const query = document.getElementById("itemSearch").value.trim().toLowerCase();
+  const rarity = document.getElementById("rarityFilter").value;
+  const matches = ITEMS.filter(item =>
+    item.name.toLowerCase().includes(query) && (!rarity || item.rarity === rarity)
+  );
+
+  document.getElementById("itemsBody").innerHTML = matches.length
+    ? matches.map(item => `
+      <tr>
+        <td><div class="item-name"><span class="item-icon">${escapeHtml(item.icon || "◇")}</span>${escapeHtml(item.name)}</div></td>
+        <td><span class="tag purple">${escapeHtml(item.rarity)}</span></td>
+        <td><span class="tag ${item.demand === "High" ? "green" : item.demand === "Medium" ? "yellow" : ""}">${escapeHtml(item.demand)}</span></td>
+        <td class="value">${formatNumber(item.value)}</td>
+        <td style="color:#8291aa">${escapeHtml(item.updated)}</td>
+      </tr>`).join("")
+    : '<tr><td colspan="5" class="empty">No items match your search.</td></tr>';
+}
+
+function setupRarityFilter() {
+  const rarities = [...new Set(ITEMS.map(item => item.rarity))];
+  document.getElementById("rarityFilter").innerHTML =
+    '<option value="">All rarities</option>' +
+    rarities.map(rarity => `<option value="${escapeHtml(rarity)}">${escapeHtml(rarity)}</option>`).join("");
+}
+
+/* =========================================================
+   4. TRADE CALCULATOR
+   ========================================================= */
+function renderPickers() {
+  ["yourPicker", "theirPicker"].forEach(sideId => {
+    document.getElementById(sideId).innerHTML = ITEMS.map((item, index) => `
+      <label class="pick">
+        <input type="checkbox" data-side="${sideId}" value="${index}">
+        <span class="pick-name">${escapeHtml(item.name)}</span>
+        <span class="pick-value">${formatNumber(item.value)}</span>
+      </label>`).join("");
   });
 }
-function updateTrade(){
-  const selected=id=>[...document.querySelectorAll(`input[data-side="${id}"]:checked`)].map(el=>ITEMS[Number(el.value)]);
-  const a=selected("yourPicker"),b=selected("theirPicker");
-  const av=a.reduce((s,x)=>s+x.value,0),bv=b.reduce((s,x)=>s+x.value,0),diff=av-bv;
-  document.getElementById("yourTotal").textContent=fmt(av);
-  document.getElementById("theirTotal").textContent=fmt(bv);
-  document.getElementById("yourCount").textContent=`${a.length} selected`;
-  document.getElementById("theirCount").textContent=`${b.length} selected`;
-  const result=document.getElementById("tradeResult");
-  if(!a.length&&!b.length){result.innerHTML="<strong>Add items to compare</strong><p>Your trade result will appear here.</p>";return}
-  const title=diff>0?"Their offer is worth less":diff<0?"Their offer is worth more":"Both offers are equal";
-  const detail=diff===0?"The total values match.":`${fmt(Math.abs(diff))} value difference (${(Math.abs(diff)/Math.max(av,bv)*100).toFixed(1)}% of the higher offer).`;
-  result.innerHTML=`<strong>${title}</strong><p>${detail} This is a value comparison, not a guarantee of trade demand.</p>`;
+
+function updateTrade() {
+  const selectedItems = sideId => [...document.querySelectorAll(`input[data-side="${sideId}"]:checked`)]
+    .map(input => ITEMS[Number(input.value)]);
+
+  const yourItems = selectedItems("yourPicker");
+  const theirItems = selectedItems("theirPicker");
+  const yourTotal = yourItems.reduce((sum, item) => sum + item.value, 0);
+  const theirTotal = theirItems.reduce((sum, item) => sum + item.value, 0);
+  const difference = yourTotal - theirTotal;
+
+  setText("yourTotal", formatNumber(yourTotal));
+  setText("theirTotal", formatNumber(theirTotal));
+  setText("yourCount", `${yourItems.length} selected`);
+  setText("theirCount", `${theirItems.length} selected`);
+
+  const result = document.getElementById("tradeResult");
+  if (!yourItems.length && !theirItems.length) {
+    result.innerHTML = "<strong>Add items to compare</strong><p>Your trade comparison will appear here.</p>";
+    return;
+  }
+
+  const title = difference > 0 ? "Their offer is worth less"
+    : difference < 0 ? "Their offer is worth more" : "Both offers are equal";
+  const detail = difference === 0 ? "The total values match."
+    : `${formatNumber(Math.abs(difference))} value difference (${(Math.abs(difference) / Math.max(yourTotal, theirTotal) * 100).toFixed(1)}% of the higher offer).`;
+
+  result.innerHTML = `<strong>${title}</strong><p>${detail} This compares listed values only; demand and personal trade preferences also matter.</p>`;
 }
-function renderGiveaways(){
-  document.getElementById("giveawayList").innerHTML=GIVEAWAYS.map((g,i)=>`<article class="panel give-card ${i===0?"featured":""}"><div class="give-top"><div class="prize-icon">${safe(g.icon)}</div><span class="tag yellow">${safe(g.status)}</span></div><h3>${safe(g.title)}</h3><p>${safe(g.prize)}</p><div class="give-meta"><span>◎ ${safe(g.entries)}</span></div><button class="btn" disabled style="opacity:.65;cursor:not-allowed">Entry opening soon</button></article>`).join("");
+
+/* =========================================================
+   5. GIVEAWAY CARDS
+   ========================================================= */
+function renderGiveaways() {
+  document.getElementById("giveawayList").innerHTML = GIVEAWAYS.map((giveaway, index) => `
+    <article class="panel give-card ${index === 0 ? "featured" : ""}">
+      <div class="give-top"><div class="prize-icon">${escapeHtml(giveaway.icon)}</div><span class="tag yellow">${escapeHtml(giveaway.status)}</span></div>
+      <h3>${escapeHtml(giveaway.title)}</h3>
+      <p>${escapeHtml(giveaway.prize)}</p>
+      <div class="give-meta"><span>◎ &nbsp;${escapeHtml(giveaway.entries)}</span></div>
+      <button class="btn" type="button" disabled>Entry opening soon</button>
+    </article>`).join("");
 }
-const rarities=[...new Set(ITEMS.map(x=>x.rarity))];
-document.getElementById("rarityFilter").innerHTML='<option value="">All rarities</option>'+rarities.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
-document.getElementById("itemCount").textContent=ITEMS.length;
-document.getElementById("giveCount").textContent=GIVEAWAYS.filter(g=>g.status==="Open").length;
-document.getElementById("itemSearch").addEventListener("input",renderItems);
-document.getElementById("rarityFilter").addEventListener("change",renderItems);
-document.addEventListener("change",e=>{if(e.target.matches('input[type="checkbox"][data-side]'))updateTrade()});
-// ------------------------------------------------------------
- // SUPABASE + DISCORD AUTHENTICATION
- // Uses the public/publishable key only. Never put a service-role
- // key or Discord client secret in this browser-side file.
- // ------------------------------------------------------------
+
+/* =========================================================
+   6. SUPABASE + DISCORD AUTHENTICATION
+   Keep your existing Supabase URL and publishable key.
+   Never put a Supabase service-role key or Discord client
+   secret in frontend/browser code.
+   ========================================================= */
 const SUPABASE_URL = "https://rjztcmrdggdyndfeqmkz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zYIQl4y236vRnCyVwG0Kew_S_iHU6vG";
 
@@ -273,41 +363,35 @@ const supabaseClient = window.supabase.createClient(
 let currentSession = null;
 let authBusy = false;
 
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
-}
-
 function getDiscordProfile(user) {
-  const meta = user?.user_metadata || {};
-  const identity = user?.identities?.find(item => item.provider === "discord");
-  const identityData = identity?.identity_data || {};
+  const metadata = user?.user_metadata || {};
+  const discordIdentity = user?.identities?.find(identity => identity.provider === "discord");
+  const identityData = discordIdentity?.identity_data || {};
 
   const username =
-    meta.user_name ||
-    meta.preferred_username ||
+    metadata.user_name ||
+    metadata.preferred_username ||
     identityData.username ||
-    meta.name ||
+    metadata.name ||
     identityData.name ||
     "Discord user";
 
   const displayName =
-    meta.full_name ||
-    meta.global_name ||
+    metadata.full_name ||
+    metadata.global_name ||
     identityData.global_name ||
-    meta.name ||
+    metadata.name ||
     username;
 
   const avatar =
-    meta.avatar_url ||
+    metadata.avatar_url ||
     identityData.avatar_url ||
-    meta.picture ||
+    metadata.picture ||
     "";
 
   const discordId =
-    meta.provider_id ||
-    meta.sub ||
+    metadata.provider_id ||
+    metadata.sub ||
     identityData.sub ||
     identityData.provider_id ||
     "Unavailable";
@@ -326,45 +410,32 @@ function renderAuthState(session) {
   const user = currentSession?.user || null;
   const loggedIn = Boolean(user);
 
-  const headerButton = document.getElementById("discordBtn");
-  const accountEmpty = document.getElementById("accountEmpty");
-  const accountProfile = document.getElementById("accountProfile");
-  const accountButton = document.getElementById("accountBtn");
-
-  if (headerButton) headerButton.textContent = loggedIn ? "Log out" : "Login with Discord";
-
-  if (accountEmpty) accountEmpty.hidden = loggedIn;
-  if (accountProfile) accountProfile.hidden = !loggedIn;
-  if (accountButton) accountButton.textContent = "Continue with Discord";
+  setText("discordBtn", loggedIn ? "◎  Log out" : "◎  Login with Discord");
+  document.getElementById("accountEmpty").hidden = loggedIn;
+  document.getElementById("accountProfile").hidden = !loggedIn;
 
   if (!loggedIn) return;
 
   const profile = getDiscordProfile(user);
+  setText("profileName", profile.displayName);
+  setText("profileHandle", `@${profile.username}`);
+  setText("profileDiscordId", profile.discordId);
+
+  const createdDate = user.created_at ? new Date(user.created_at) : null;
+  setText("profileCreated", createdDate && !Number.isNaN(createdDate.getTime())
+    ? createdDate.toLocaleDateString(undefined, {day:"numeric",month:"short",year:"numeric"})
+    : "Unavailable");
+
   const avatar = document.getElementById("profileAvatar");
-  const name = document.getElementById("profileName");
-  const handle = document.getElementById("profileHandle");
-  const discordId = document.getElementById("profileDiscordId");
-  const created = document.getElementById("profileCreated");
-
-  if (name) name.textContent = profile.displayName;
-  if (handle) handle.textContent = `@${profile.username}`;
-  if (discordId) discordId.textContent = profile.discordId;
-  if (created) {
-    const date = user.created_at ? new Date(user.created_at) : null;
-    created.textContent = date && !Number.isNaN(date.getTime())
-      ? date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
-      : "Unavailable";
-  }
-
-  if (avatar) {
-    avatar.src = profile.avatar || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23252039'/%3E%3Ctext x='32' y='40' font-size='28' text-anchor='middle' fill='%23c8b8ff'%3E%E2%97%8E%3C/text%3E%3C/svg%3E";
-    avatar.alt = `${profile.displayName} Discord profile picture`;
-  }
+  avatar.src = profile.avatar ||
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23252b40'/%3E%3Ctext x='32' y='41' font-size='28' text-anchor='middle' fill='%23c8b8ff'%3EP%3C/text%3E%3C/svg%3E";
+  avatar.alt = `${profile.displayName} Discord profile picture`;
 }
 
 async function startDiscordLogin() {
   if (authBusy) return;
   authBusy = true;
+
   const headerButton = document.getElementById("discordBtn");
   const accountButton = document.getElementById("accountBtn");
   setButtonBusy(headerButton, true, "Connecting...");
@@ -372,9 +443,7 @@ async function startDiscordLogin() {
 
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "discord",
-    options: {
-      redirectTo: window.location.origin
-    }
+    options: { redirectTo: window.location.origin }
   });
 
   if (error) {
@@ -382,12 +451,13 @@ async function startDiscordLogin() {
     authBusy = false;
     renderAuthState(currentSession);
   }
-  // On success, the browser is redirected to Discord.
+  // On success Supabase redirects the browser to Discord.
 }
 
 async function signOut() {
   if (authBusy) return;
   authBusy = true;
+
   const headerButton = document.getElementById("discordBtn");
   const logoutButton = document.getElementById("accountLogoutBtn");
   setButtonBusy(headerButton, true, "Logging out...");
@@ -401,29 +471,61 @@ async function signOut() {
     renderAuthState(currentSession);
     return;
   }
-
   renderAuthState(null);
 }
 
 async function handleAuthButton() {
-  if (currentSession?.user) {
-    await signOut();
-  } else {
-    await startDiscordLogin();
-  }
+  if (currentSession?.user) await signOut();
+  else await startDiscordLogin();
 }
 
-document.getElementById("discordBtn").addEventListener("click", handleAuthButton);
-document.getElementById("accountBtn").addEventListener("click", handleAuthButton);
-document.getElementById("accountLogoutBtn").addEventListener("click", signOut);
+function setupNavigation() {
+  const links = [...document.querySelectorAll(".nav a")];
+  const sections = links.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
 
-// Keep the profile and buttons in sync with Supabase's saved login session.
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  renderAuthState(session);
-  authBusy = false;
-});
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    links.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`));
+  }, {rootMargin:"-20% 0px -65% 0px",threshold:[0,.15,.4]});
 
-(async function initialiseAuthentication() {
+  sections.forEach(section => observer.observe(section));
+}
+
+/* =========================================================
+   7. STARTUP + EVENT LISTENERS
+   ========================================================= */
+function initialiseSite() {
+  setupRarityFilter();
+  renderItems();
+  renderPickers();
+  renderGiveaways();
+  updateTrade();
+
+  setText("itemCount", ITEMS.length.toLocaleString());
+  setText("giveCount", GIVEAWAYS.filter(item => item.status === "Open").length.toLocaleString());
+
+  document.getElementById("itemSearch").addEventListener("input", renderItems);
+  document.getElementById("rarityFilter").addEventListener("change", renderItems);
+  document.addEventListener("change", event => {
+    if (event.target.matches('input[type="checkbox"][data-side]')) updateTrade();
+  });
+
+  document.getElementById("discordBtn").addEventListener("click", handleAuthButton);
+  document.getElementById("accountBtn").addEventListener("click", handleAuthButton);
+  document.getElementById("accountLogoutBtn").addEventListener("click", signOut);
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    renderAuthState(session);
+    authBusy = false;
+  });
+
+  setupNavigation();
+  restoreAuthSession();
+}
+
+async function restoreAuthSession() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) {
     console.error("Could not restore Supabase session:", error.message);
@@ -431,9 +533,9 @@ supabaseClient.auth.onAuthStateChange((_event, session) => {
     return;
   }
   renderAuthState(data.session);
-})();
+}
 
-renderItems();renderPickers();renderGiveaways();updateTrade();
+initialiseSite();
 </script>
 </body>
 </html>
